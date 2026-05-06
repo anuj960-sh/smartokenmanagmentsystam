@@ -77,6 +77,17 @@ const S = `
   .st{font-family:'Bebas Neue',sans-serif;font-size:clamp(36px,5vw,60px);letter-spacing:2px;line-height:1;margin-bottom:14px;}
   .ss{color:var(--tx2);font-size:15px;line-height:1.8;max-width:460px;}
 
+  /* ---- SEARCH BAR ---- */
+  .search-wrap{display:flex;gap:0;margin-bottom:18px;position:relative;}
+  .search-input{flex:1;background:var(--bg4);border:1px solid var(--bdr);border-right:none;color:var(--tx);padding:11px 16px;font-size:13px;font-family:'Space Grotesk',sans-serif;outline:none;transition:border-color .3s;cursor:text;letter-spacing:.5px;}
+  .search-input:focus{border-color:var(--t);}
+  .search-input::placeholder{color:var(--tx3);}
+  .search-btn{padding:11px 22px;background:var(--t);color:var(--bg);border:none;font-size:11px;letter-spacing:2px;text-transform:uppercase;cursor:none;font-family:'Space Grotesk',sans-serif;font-weight:600;white-space:nowrap;transition:background .3s;}
+  .search-btn:hover{background:var(--t2);}
+  .search-clear{padding:11px 14px;background:transparent;border:1px solid var(--bdr);border-left:none;color:var(--tx3);cursor:none;font-size:14px;transition:all .3s;}
+  .search-clear:hover{color:var(--t);border-color:var(--t);}
+  .search-result-info{font-size:10px;color:var(--t);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:8px;min-height:16px;}
+
   .demo-wrap{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:start;margin-top:60px;}
   .demo-screen{background:var(--bg3);border:1px solid var(--bdr);position:relative;overflow:hidden;box-shadow:0 0 40px rgba(0,255,178,.06),0 40px 80px rgba(0,0,0,.5);}
   .demo-topbar{background:var(--bg4);padding:12px 18px;display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--bdr2);}
@@ -92,8 +103,12 @@ const S = `
   .dstat{background:var(--bg4);border:1px solid var(--bdr2);padding:12px;border-radius:4px;}
   .dstat-n{font-family:'Bebas Neue',sans-serif;font-size:28px;letter-spacing:1px;}
   .dstat-l{font-size:9px;letter-spacing:1.5px;color:var(--tx3);text-transform:uppercase;margin-top:2px;}
-  .q-list{display:flex;flex-direction:column;gap:6px;margin-bottom:14px;}
-  .q-row{display:flex;align-items:center;gap:10px;background:var(--bg4);border:1px solid var(--bdr2);padding:10px 14px;font-size:11px;}
+  .q-list{display:flex;flex-direction:column;gap:6px;margin-bottom:14px;max-height:280px;overflow-y:auto;}
+  .q-list::-webkit-scrollbar{width:2px;}
+  .q-list::-webkit-scrollbar-thumb{background:rgba(0,255,178,.2);}
+  .q-row{display:flex;align-items:center;gap:10px;background:var(--bg4);border:1px solid var(--bdr2);padding:10px 14px;font-size:11px;transition:all .3s;animation:fu .4s ease;}
+  .q-row.new-token{border-color:var(--t);background:rgba(0,255,178,.06);}
+  .q-row.highlight{border-color:var(--t2);background:rgba(0,212,255,.06);}
   .q-tok{font-family:'Bebas Neue',sans-serif;font-size:18px;color:var(--t);width:44px;}
   .q-nm{flex:1;color:var(--tx2);}
   .q-wt{font-size:10px;color:var(--amber);letter-spacing:1px;}
@@ -105,6 +120,38 @@ const S = `
   .ai-pred-icon{font-size:24px;}
   .ai-pred-text{font-size:11px;color:var(--tx2);line-height:1.5;}
   .ai-pred-text strong{color:var(--t);display:block;margin-bottom:2px;font-size:12px;}
+  .no-result{text-align:center;padding:24px;font-size:12px;color:var(--tx3);letter-spacing:1px;}
+
+  /* ---- TOKEN GENERATE MODAL ---- */
+  .tgen-modal{position:fixed;inset:0;background:rgba(0,0,0,.92);z-index:2500;display:flex;align-items:center;justify-content:center;padding:24px;backdrop-filter:blur(8px);animation:mof .3s ease;}
+  @keyframes mof{from{opacity:0}to{opacity:1}}
+  .tgen-box{background:var(--bg2);border:1px solid var(--bdr);width:100%;max-width:480px;animation:mup .3s ease;}
+  @keyframes mup{from{transform:translateY(28px);opacity:0}to{transform:translateY(0);opacity:1}}
+  .tgen-head{padding:24px 28px;border-bottom:1px solid var(--bdr2);display:flex;justify-content:space-between;align-items:center;}
+  .tgen-title{font-family:'Bebas Neue',sans-serif;font-size:22px;letter-spacing:2px;color:var(--t);}
+  .tgen-close{width:32px;height:32px;border:1px solid var(--bdr);background:transparent;color:var(--tx2);font-size:16px;cursor:none;display:flex;align-items:center;justify-content:center;transition:all .3s;}
+  .tgen-close:hover{border-color:var(--t);color:var(--t);}
+  .tgen-body{padding:28px;}
+  .tgen-fg{display:flex;flex-direction:column;gap:6px;margin-bottom:14px;}
+  .tgen-fg label{font-size:9px;letter-spacing:2px;color:var(--t);text-transform:uppercase;}
+  .tgen-fg input,.tgen-fg select{background:var(--bg3);border:1px solid var(--bdr2);color:var(--tx);padding:11px 14px;font-size:13px;font-family:'Space Grotesk',sans-serif;outline:none;transition:border-color .3s;cursor:text;width:100%;}
+  .tgen-fg input:focus,.tgen-fg select:focus{border-color:var(--t);}
+  .tgen-fg select option{background:var(--bg3);}
+  .tgen-submit{width:100%;padding:14px;background:var(--t);color:var(--bg);border:none;font-size:12px;letter-spacing:2px;text-transform:uppercase;cursor:none;font-family:'Space Grotesk',sans-serif;font-weight:600;margin-top:6px;transition:background .3s;position:relative;overflow:hidden;}
+  .tgen-submit:hover{background:var(--t2);}
+  /* Success screen */
+  .tgen-success{padding:36px 28px;text-align:center;}
+  .tgen-ticket{background:var(--bg3);border:2px solid var(--t);padding:28px;margin-bottom:20px;position:relative;overflow:hidden;}
+  .tgen-ticket::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--t),var(--t2));}
+  .tgen-tok-num{font-family:'Bebas Neue',sans-serif;font-size:72px;color:var(--t);letter-spacing:4px;line-height:1;display:block;}
+  .tgen-tok-name{font-size:14px;color:var(--tx);margin:6px 0 2px;font-weight:500;}
+  .tgen-tok-service{font-size:10px;color:var(--t);letter-spacing:2px;text-transform:uppercase;}
+  .tgen-tok-meta{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-top:18px;}
+  .tgen-tok-m{background:var(--bg4);border:1px solid var(--bdr2);padding:10px;}
+  .tgen-tok-m span{display:block;font-size:9px;color:var(--tx3);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:3px;}
+  .tgen-tok-m strong{font-size:14px;color:var(--tx);}
+  .tgen-done{width:100%;padding:12px;background:transparent;color:var(--t);border:1px solid var(--t);font-size:11px;letter-spacing:2px;text-transform:uppercase;cursor:none;font-family:'Space Grotesk',sans-serif;font-weight:600;transition:all .3s;margin-top:4px;}
+  .tgen-done:hover{background:var(--t3);}
 
   .feat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:2px;margin-top:60px;}
   .fc{padding:40px 28px;background:var(--bg2);position:relative;overflow:hidden;cursor:none;transition:all .4s;border:1px solid transparent;}
@@ -295,7 +342,7 @@ const S = `
   .nl-form button{padding:14px 28px;background:var(--t);color:var(--bg);border:none;font-size:10px;letter-spacing:2px;text-transform:uppercase;cursor:none;font-family:'Space Grotesk',sans-serif;font-weight:600;white-space:nowrap;}
   .nl-note{font-size:10px;color:var(--tx3);margin-top:12px;position:relative;letter-spacing:1px;}
 
-  .toast{position:fixed;bottom:32px;right:32px;z-index:3000;background:var(--bg2);border:1px solid var(--bdr);padding:14px 22px;display:flex;align-items:center;gap:12px;min-width:260px;animation:tin .4s ease;position:fixed;}
+  .toast{position:fixed;bottom:32px;right:32px;z-index:3000;background:var(--bg2);border:1px solid var(--bdr);padding:14px 22px;display:flex;align-items:center;gap:12px;min-width:260px;animation:tin .4s ease;}
   @keyframes tin{from{transform:translateX(70px);opacity:0}to{transform:translateX(0);opacity:1}}
   .ti{font-size:18px;}
   .tm{font-size:12px;color:var(--tx2);}
@@ -304,9 +351,7 @@ const S = `
   @keyframes tb{from{width:100%}to{width:0%}}
 
   .mo{position:fixed;inset:0;background:rgba(0,0,0,.92);z-index:2000;display:flex;align-items:center;justify-content:center;padding:36px;backdrop-filter:blur(8px);animation:mof .3s ease;}
-  @keyframes mof{from{opacity:0}to{opacity:1}}
   .mc{background:var(--bg2);border:1px solid var(--bdr);width:100%;max-width:620px;max-height:82vh;overflow-y:auto;animation:mup .3s ease;}
-  @keyframes mup{from{transform:translateY(28px);opacity:0}to{transform:translateY(0);opacity:1}}
   .mh{padding:28px 36px;border-bottom:1px solid var(--bdr2);display:flex;justify-content:space-between;align-items:flex-start;}
   .mt2{font-family:'Bebas Neue',sans-serif;font-size:24px;letter-spacing:2px;}
   .mx{width:36px;height:36px;border:1px solid var(--bdr);background:transparent;color:var(--tx2);font-size:16px;cursor:none;display:flex;align-items:center;justify-content:center;transition:all .3s;}
@@ -357,13 +402,16 @@ const S = `
   }
 `;
 
-const qData = [
-  { tok:"A001", nm:"Ramesh Kumar", wt:"2 min", st:"a" },
-  { tok:"A002", nm:"Priya Sharma", wt:"8 min", st:"w" },
-  { tok:"A003", nm:"Suresh Patel", wt:"14 min", st:"w" },
-  { tok:"A004", nm:"Anita Singh", wt:"21 min", st:"w" },
-  { tok:"A005", nm:"Mohan Das", wt:"—", st:"d" },
+// ---- Seed data ----
+const seedQueue = [
+  { id: 1, tok:"A001", nm:"Ramesh Kumar",    service:"General OPD",  wt:"Now",    st:"a", time:"09:00 AM", isNew:false },
+  { id: 2, tok:"A002", nm:"Priya Sharma",    service:"Cardiology",   wt:"8 min",  st:"w", time:"09:04 AM", isNew:false },
+  { id: 3, tok:"A003", nm:"Suresh Patel",    service:"General OPD",  wt:"14 min", st:"w", time:"09:08 AM", isNew:false },
+  { id: 4, tok:"A004", nm:"Anita Singh",     service:"Pharmacy",     wt:"21 min", st:"w", time:"09:12 AM", isNew:false },
+  { id: 5, tok:"A005", nm:"Mohan Das",       service:"Blood Test",   wt:"—",      st:"d", time:"09:16 AM", isNew:false },
 ];
+
+const SERVICES = ["General OPD","Cardiology","Orthopaedics","Blood Test","Pharmacy","Radiology","ENT","Paediatrics","Gynaecology","Neurology"];
 
 const ucs = [
   { ico:"🏥", sector:"Healthcare", tag:"Live", title:"AIIMS, Apollo & District Hospitals", desc:"Patients generate OPD tokens online, track queue on mobile. AI predicts wait time per speciality.", i1:["68%","Wait Reduced"], i2:["94%","Patient Sat."], i3:["3x","Staff Efficiency"] },
@@ -392,7 +440,7 @@ const faqs = [
 function FAQ({ q, a }) {
   const [op, setOp] = useState(false);
   return (
-    <div className={`fi ${op ? "op" : ""}`} onClick={() => setOp(o => !o)}>
+    <div className={`fi ${op?"op":""}`} onClick={() => setOp(o=>!o)}>
       <div className="fi-q"><div className="fi-qt">{q}</div><div className="fi-ico">+</div></div>
       <div className="fi-a">{a}</div>
     </div>
@@ -401,10 +449,82 @@ function FAQ({ q, a }) {
 
 function PBar({ label, pct, color }) {
   return (
-    <div style={{ marginBottom: 8 }}>
+    <div style={{ marginBottom:8 }}>
       <div style={{ display:"flex", justifyContent:"space-between", fontSize:9, color:"var(--tx3)", marginBottom:4, letterSpacing:1 }}><span>{label}</span><span>{pct}%</span></div>
       <div style={{ height:3, background:"var(--bg4)", borderRadius:2, overflow:"hidden" }}>
         <div style={{ width:pct+"%", height:"100%", background:color||"linear-gradient(90deg,var(--t),var(--t2))", borderRadius:2 }} />
+      </div>
+    </div>
+  );
+}
+
+// ---- Token Generation Modal ----
+function TokenModal({ onClose, onGenerate }) {
+  const [form, setForm] = useState({ name:"", phone:"", service:"" });
+  const [step, setStep] = useState("form"); // "form" | "success"
+  const [generated, setGenerated] = useState(null);
+
+  const handleSubmit = () => {
+    if (!form.name.trim() || !form.phone.trim() || !form.service) return;
+    const tok = onGenerate(form);
+    setGenerated(tok);
+    setStep("success");
+  };
+
+  return (
+    <div className="tgen-modal" onClick={onClose}>
+      <div className="tgen-box" onClick={e => e.stopPropagation()}>
+        <div className="tgen-head">
+          <div className="tgen-title">🎫 Book Your Token</div>
+          <button className="tgen-close" onClick={onClose}>✕</button>
+        </div>
+
+        {step === "form" ? (
+          <div className="tgen-body">
+            <div className="tgen-fg">
+              <label>Full Name *</label>
+              <input placeholder="Anurag Sharma" value={form.name} onChange={e=>setForm(p=>({...p,name:e.target.value}))} style={{cursor:"text"}}/>
+            </div>
+            <div className="tgen-fg">
+              <label>Mobile Number *</label>
+              <input placeholder="+91 98765 43210" value={form.phone} onChange={e=>setForm(p=>({...p,phone:e.target.value}))} style={{cursor:"text"}}/>
+            </div>
+            <div className="tgen-fg">
+              <label>Select Service *</label>
+              <select value={form.service} onChange={e=>setForm(p=>({...p,service:e.target.value}))}>
+                <option value="">-- Choose Service --</option>
+                {SERVICES.map(s=><option key={s}>{s}</option>)}
+              </select>
+            </div>
+            <button
+              className="tgen-submit"
+              onClick={handleSubmit}
+              disabled={!form.name.trim()||!form.phone.trim()||!form.service}
+              style={{ opacity:(!form.name.trim()||!form.phone.trim()||!form.service)?0.5:1 }}
+            >
+              ✅ Generate My Token
+            </button>
+          </div>
+        ) : (
+          <div className="tgen-success">
+            <div style={{fontSize:11,letterSpacing:2,color:"var(--t)",textTransform:"uppercase",marginBottom:12}}>🎉 Token Generated Successfully</div>
+            <div className="tgen-ticket">
+              <div style={{fontSize:9,letterSpacing:3,color:"var(--tx3)",textTransform:"uppercase",marginBottom:4}}>Apollo Hospital — OPD</div>
+              <span className="tgen-tok-num">{generated?.tok}</span>
+              <div className="tgen-tok-name">{generated?.nm}</div>
+              <div className="tgen-tok-service">{generated?.service}</div>
+              <div className="tgen-tok-meta">
+                <div className="tgen-tok-m"><span>Position</span><strong>#{generated?.position}</strong></div>
+                <div className="tgen-tok-m"><span>Est. Wait</span><strong>{generated?.wt}</strong></div>
+                <div className="tgen-tok-m"><span>Time</span><strong>{generated?.time}</strong></div>
+              </div>
+            </div>
+            <div style={{fontSize:11,color:"var(--tx3)",marginBottom:16,lineHeight:1.6}}>
+              📱 SMS confirmation sent to {generated?.phone} · You'll receive an alert when 3 tokens ahead of you.
+            </div>
+            <button className="tgen-done" onClick={onClose}>✓ Done — Track in Queue Below</button>
+          </div>
+        )}
       </div>
     </div>
   );
@@ -417,8 +537,22 @@ export default function App() {
   const [aTab, setATab] = useState("analytics");
   const [aSide, setASide] = useState("Dashboard");
   const [cfm, setCfm] = useState({ name:"", email:"", phone:"", org:"", sector:"", msg:"" });
+
+  // Token queue state
+  const [queue, setQueue] = useState(seedQueue);
+  const [showTokenModal, setShowTokenModal] = useState(false);
+  const [nextId, setNextId] = useState(6);
+  const [newTokenId, setNewTokenId] = useState(null); // for highlight animation
+
+  // Search state
+  const [searchQ, setSearchQ] = useState("");
+  const [searchActive, setSearchActive] = useState(false);
+  const [searchInput, setSearchInput] = useState("");
+
   const curRef = useRef(null);
   const rRef = useRef(null);
+  const searchRef = useRef(null);
+
   const mq = ["Hospital OPD","Bank Branches","Govt Services","College Admissions","RTO Offices","Exam Centres","Passport Seva","Railway Offices","EB Offices","Court Counters","Aadhaar Centres","Post Offices"];
 
   useEffect(() => {
@@ -441,6 +575,69 @@ export default function App() {
   }, []);
 
   const showToast = (msg, ico="✅") => { setToast({msg,ico}); setTimeout(()=>setToast(null),3500); };
+
+  // ---- Token generation logic ----
+  const handleGenerateToken = (form) => {
+    const waitingCount = queue.filter(q => q.st === "w").length;
+    const tokNum = String(nextId + 5).padStart(3, "0");
+    const tokId = `A0${tokNum}`;
+    const waitMins = (waitingCount + 1) * 7;
+    const now = new Date();
+    const timeStr = now.toLocaleTimeString("en-IN", { hour:"2-digit", minute:"2-digit", hour12:true });
+
+    const newTok = {
+      id: nextId,
+      tok: tokId,
+      nm: form.name,
+      service: form.service,
+      phone: form.phone,
+      wt: `${waitMins} min`,
+      st: "w",
+      time: timeStr,
+      isNew: true,
+      position: waitingCount + 1,
+    };
+
+    setQueue(prev => [...prev, newTok]);
+    setNextId(n => n + 1);
+    setNewTokenId(newTok.id);
+    setTimeout(() => setNewTokenId(null), 4000);
+
+    showToast(`Token ${tokId} generated for ${form.name}!`, "🎫");
+    return newTok;
+  };
+
+  // ---- Search logic ----
+  const filteredQueue = searchActive && searchQ.trim()
+    ? queue.filter(q =>
+        q.tok.toLowerCase().includes(searchQ.toLowerCase()) ||
+        q.nm.toLowerCase().includes(searchQ.toLowerCase()) ||
+        (q.service && q.service.toLowerCase().includes(searchQ.toLowerCase()))
+      )
+    : queue;
+
+  const handleSearch = () => {
+    if (searchInput.trim()) {
+      setSearchQ(searchInput.trim());
+      setSearchActive(true);
+    }
+  };
+
+  const handleSearchKeyDown = (e) => {
+    if (e.key === "Enter") handleSearch();
+  };
+
+  const clearSearch = () => {
+    setSearchQ("");
+    setSearchActive(false);
+    setSearchInput("");
+  };
+
+  // Stats
+  const nowServing = queue.find(q => q.st === "a");
+  const waitingCount = queue.filter(q => q.st === "w").length;
+  const avgWait = waitingCount > 0 ? `${Math.round(waitingCount * 6.5)} min` : "0 min";
+
   const bars = [40,65,48,90,72,55,88];
   const days = ["Mon","Tue","Wed","Thu","Fri","Sat","Sun"];
   const sideItems = ["Dashboard","Token Manager","Counter Control","Staff Panel","Analytics","Reports","Alerts","Settings"];
@@ -461,6 +658,15 @@ export default function App() {
         </div>
       )}
 
+      {/* TOKEN GENERATION MODAL */}
+      {showTokenModal && (
+        <TokenModal
+          onClose={() => setShowTokenModal(false)}
+          onGenerate={handleGenerateToken}
+        />
+      )}
+
+      {/* USE CASE MODAL */}
       {activeUC && (
         <div className="mo" onClick={()=>setActiveUC(null)}>
           <div className="mc" onClick={e=>e.stopPropagation()}>
@@ -481,7 +687,7 @@ export default function App() {
               </div>
               <div style={{fontSize:14,color:"var(--tx2)",lineHeight:1.8,marginBottom:20}}>{activeUC.desc}</div>
               <div style={{fontSize:10,letterSpacing:2,color:"var(--t)",textTransform:"uppercase",marginBottom:12}}>Deployment Checklist</div>
-              {["React-based token booking portal setup","Node.js backend + MongoDB deployment","Python AI microservice configuration","SMS/WhatsApp alert integration","Staff training and counter mapping","Admin dashboard and daily reporting"].map((item,i) => (
+              {["React-based token booking portal setup","Node.js backend + MongoDB deployment","Python AI microservice configuration","SMS/WhatsApp alert integration","Staff training and counter mapping","Admin dashboard and daily reporting"].map((item,i)=>(
                 <div key={i} style={{display:"flex",gap:10,padding:"9px 0",borderBottom:"1px solid var(--bdr2)",fontSize:13,color:"var(--tx2)",alignItems:"center"}}>
                   <div style={{width:22,height:22,border:"1px solid var(--t)",borderRadius:"50%",display:"flex",alignItems:"center",justifyContent:"center",fontSize:10,color:"var(--t)",flexShrink:0}}>✓</div>
                   {item}
@@ -509,7 +715,7 @@ export default function App() {
         </ul>
         <div className="nbtns">
           <button className="nb1" onClick={()=>showToast("Opening admin panel demo...","🖥️")}>Admin Login</button>
-          <button className="nb2" onClick={()=>showToast("Starting free 14-day trial!","🚀")}><span>Start Free →</span></button>
+          <button className="nb2" onClick={()=>setShowTokenModal(true)}><span>Get Token →</span></button>
         </div>
       </nav>
 
@@ -522,7 +728,7 @@ export default function App() {
           <p className="h-sub">AI-powered smart token & queue management for hospitals, banks, government offices, and colleges across India. Real-time prediction. Zero physical queues.</p>
           <div className="h-btns">
             <button className="btn-t" onClick={()=>document.getElementById("demo").scrollIntoView({behavior:"smooth"})}><span>See Live Demo →</span></button>
-            <button className="btn-g" onClick={()=>showToast("Booking your free product walkthrough!","📅")}>Book Demo Call</button>
+            <button className="btn-g" onClick={()=>setShowTokenModal(true)}>Book Token Now</button>
           </div>
           <div style={{display:"flex",gap:32,marginTop:44,animation:"fu .7s .6s ease both"}}>
             {[["91%","AI Accuracy"],["₹0","License Fee*"],["5 Min","Setup Time"]].map(([n,l])=>(
@@ -545,7 +751,7 @@ export default function App() {
         <div className="mq">{[...mq,...mq].map((m,i)=><div key={i} className="mq-i"><span className="mq-d"/>{m}</div>)}</div>
       </div>
 
-      {/* LIVE DEMO */}
+      {/* ======= LIVE DEMO ======= */}
       <section style={{background:"var(--bg2)"}} id="demo">
         <div className="sl">Live Queue Monitor</div>
         <div style={{display:"flex",justifyContent:"space-between",alignItems:"flex-end"}}>
@@ -553,38 +759,106 @@ export default function App() {
           <p className="ss" style={{textAlign:"right"}}>Real-time token tracking, AI-predicted wait times, and staff dashboards — designed for Bharat.</p>
         </div>
         <div className="demo-wrap">
+          {/* LEFT — Live Queue Screen */}
           <div className="demo-screen">
             <div className="demo-topbar">
-              <div className="demo-dots"><div className="demo-dot" style={{background:"#EF4444"}}/><div className="demo-dot" style={{background:"#F59E0B"}}/><div className="demo-dot" style={{background:"#10B981"}}/></div>
+              <div className="demo-dots">
+                <div className="demo-dot" style={{background:"#EF4444"}}/>
+                <div className="demo-dot" style={{background:"#F59E0B"}}/>
+                <div className="demo-dot" style={{background:"#10B981"}}/>
+              </div>
               <div className="demo-url">smartqai.in/queue/apollo-hn-opd</div>
               <div style={{fontSize:9,color:"var(--t)",letterSpacing:1}}>LIVE</div>
             </div>
             <div className="demo-body">
               <div className="demo-header-row">
-                <div className="demo-title-t">Apollo Hospital — OPD Counter</div>
-                <div className="demo-live"><div className="demo-live-dot"/>Live</div>
+                <div className="demo-title-t">Apollo Hospital — OPD</div>
+                <div className="demo-live"><div className="demo-live-dot"/>Live · {queue.length} tokens</div>
               </div>
+
+              {/* Real-time stats */}
               <div className="demo-stats">
-                <div className="dstat"><div className="dstat-n" style={{color:"var(--t)"}}>A001</div><div className="dstat-l">Now Serving</div></div>
-                <div className="dstat"><div className="dstat-n" style={{color:"var(--amber)"}}>18</div><div className="dstat-l">In Queue</div></div>
-                <div className="dstat"><div className="dstat-n" style={{color:"var(--t2)"}}>6 min</div><div className="dstat-l">Avg Wait</div></div>
+                <div className="dstat">
+                  <div className="dstat-n" style={{color:"var(--t)"}}>{nowServing?.tok || "—"}</div>
+                  <div className="dstat-l">Now Serving</div>
+                </div>
+                <div className="dstat">
+                  <div className="dstat-n" style={{color:"var(--amber)"}}>{waitingCount}</div>
+                  <div className="dstat-l">In Queue</div>
+                </div>
+                <div className="dstat">
+                  <div className="dstat-n" style={{color:"var(--t2)"}}>{avgWait}</div>
+                  <div className="dstat-l">Avg Wait</div>
+                </div>
               </div>
+
+              {/* ---- SEARCH BAR ---- */}
+              <div className="search-wrap">
+                <input
+                  ref={searchRef}
+                  className="search-input"
+                  placeholder="Search by Token No., Name or Service..."
+                  value={searchInput}
+                  onChange={e => {
+                    setSearchInput(e.target.value);
+                    if (!e.target.value.trim()) clearSearch();
+                  }}
+                  onKeyDown={handleSearchKeyDown}
+                  style={{cursor:"text"}}
+                />
+                {searchActive && (
+                  <button className="search-clear" onClick={clearSearch} title="Clear search">✕</button>
+                )}
+                <button className="search-btn" onClick={handleSearch}>🔍 Search</button>
+              </div>
+
+              {/* Search result info */}
+              <div className="search-result-info">
+                {searchActive
+                  ? filteredQueue.length > 0
+                    ? `${filteredQueue.length} result${filteredQueue.length>1?"s":""} found for "${searchQ}"`
+                    : `No results for "${searchQ}"`
+                  : queue.length > 0
+                    ? `Showing all ${queue.length} tokens`
+                    : ""
+                }
+              </div>
+
+              {/* Queue list */}
               <div className="q-list">
-                {qData.map(q=>(
-                  <div key={q.tok} className="q-row">
-                    <div className="q-tok">{q.tok}</div>
-                    <div className="q-nm">{q.nm}</div>
-                    <div className="q-wt">{q.wt}</div>
-                    <div className={`q-st ${q.st==="a"?"qs-a":q.st==="w"?"qs-w":"qs-d"}`}>{q.st==="a"?"Serving":q.st==="w"?"Waiting":"Done"}</div>
-                  </div>
-                ))}
+                {filteredQueue.length === 0 ? (
+                  <div className="no-result">❌ No token found — try a different search</div>
+                ) : (
+                  filteredQueue.map(q => (
+                    <div
+                      key={q.id}
+                      className={`q-row ${q.id === newTokenId ? "new-token" : ""} ${searchActive && (q.tok.toLowerCase().includes(searchQ.toLowerCase())||q.nm.toLowerCase().includes(searchQ.toLowerCase())) ? "highlight" : ""}`}
+                    >
+                      <div className="q-tok">{q.tok}</div>
+                      <div className="q-nm">
+                        {q.nm}
+                        {q.service && <div style={{fontSize:9,color:"var(--tx3)",letterSpacing:1,marginTop:1}}>{q.service}</div>}
+                      </div>
+                      <div className="q-wt">{q.wt}</div>
+                      <div className={`q-st ${q.st==="a"?"qs-a":q.st==="w"?"qs-w":"qs-d"}`}>
+                        {q.st==="a"?"Serving":q.st==="w"?"Waiting":"Done"}
+                      </div>
+                    </div>
+                  ))
+                )}
               </div>
+
               <div className="ai-pred">
                 <div className="ai-pred-icon">🤖</div>
-                <div className="ai-pred-text"><strong>AI Prediction — Updated 30s ago</strong>Current queue will clear in ~22 minutes. Counter 2 is 40% faster — smart routing active.</div>
+                <div className="ai-pred-text">
+                  <strong>AI Prediction — Updated 30s ago</strong>
+                  Current queue of {waitingCount} patients clears in ~{Math.round(waitingCount*6.5)} min. Counter 2 is 40% faster — smart routing active.
+                </div>
               </div>
             </div>
           </div>
+
+          {/* RIGHT — Features + Generate Button */}
           <div>
             {[
               {ico:"📱",t:"Scan & Get Token",d:"Users scan QR code at entrance or visit website. OTP-verified token generated instantly with estimated wait time."},
@@ -598,9 +872,24 @@ export default function App() {
                 <div><div style={{fontSize:14,fontWeight:600,marginBottom:4}}>{f.t}</div><div style={{fontSize:13,color:"var(--tx2)",lineHeight:1.6}}>{f.d}</div></div>
               </div>
             ))}
+
+            {/* CTA buttons */}
             <div style={{display:"flex",gap:12,marginTop:24}}>
-              <button className="btn-t" onClick={()=>showToast("Opening token booking flow...","🎫")}><span>Book Demo Token</span></button>
+              <button
+                className="btn-t"
+                onClick={() => {
+                  setShowTokenModal(true);
+                  document.getElementById("demo").scrollIntoView({behavior:"smooth"});
+                }}
+              >
+                <span>🎫 Generate Token</span>
+              </button>
               <button className="btn-g" onClick={()=>showToast("Staff APK downloading...","📱")}>Staff App APK</button>
+            </div>
+
+            {/* Token count badge */}
+            <div style={{marginTop:20,padding:"12px 16px",background:"var(--t3)",border:"1px solid var(--bdr)",fontSize:11,color:"var(--t)",letterSpacing:1}}>
+              🟢 {queue.length} total tokens today · {waitingCount} waiting · {queue.filter(q=>q.st==="d").length} served
             </div>
           </div>
         </div>
@@ -609,7 +898,7 @@ export default function App() {
       {/* TOKEN COUNTERS */}
       <div className="td-row">
         {[
-          {n:"A047",label:"General OPD",pct:73,meta:"Counter 1 · Dr. Mehta · 6 min avg"},
+          {n:nowServing?.tok||"A001",label:"General OPD",pct:73,meta:"Counter 1 · Dr. Mehta · 6 min avg"},
           {n:"B012",label:"Blood Tests",pct:45,meta:"Counter 2 · Lab Tech A · 4 min avg"},
           {n:"C023",label:"Pharmacy",pct:88,meta:"Counter 3 · Staff Ravi · 3 min avg"},
         ].map(td=>(
@@ -784,18 +1073,16 @@ export default function App() {
           <div className="admin-body">
             <div className="admin-sidebar">
               {sideItems.map(item=>(
-                <div key={item} className={`asb-item ${aSide===item?"act":""}`} onClick={()=>setASide(item)}>
-                  <div className="asb-dot"/>{item}
-                </div>
+                <div key={item} className={`asb-item ${aSide===item?"act":""}`} onClick={()=>setASide(item)}><div className="asb-dot"/>{item}</div>
               ))}
             </div>
             <div className="admin-main">
               <div className="akpi-row">
                 {[
-                  {n:"248",l:"Tokens Today",d:"+12% vs yesterday",c:"var(--t)"},
+                  {n:queue.length,l:"Tokens Today",d:`+${queue.length - 5} new today`,c:"var(--t)"},
                   {n:"6.2 min",l:"Avg Service Time",d:"↓0.8 min from last week",c:"var(--t2)"},
                   {n:"4",l:"Active Counters",d:"2 idle · 1 on break",c:"var(--amber)"},
-                  {n:"A048",l:"Current Token",d:"Counter 1 · Dr. Sharma",c:"var(--t)"},
+                  {n:nowServing?.tok||"A001",l:"Current Token",d:"Counter 1 · Dr. Sharma",c:"var(--t)"},
                 ].map(k=>(
                   <div key={k.l} className="akpi">
                     <div className="akpi-n" style={{color:k.c}}>{k.n}</div>
@@ -1013,7 +1300,7 @@ export default function App() {
                   <option>Hospital / Healthcare</option><option>Bank / Finance</option><option>Government Office</option><option>University / College</option><option>Retail / Commerce</option><option>Final Year Project Demo</option>
                 </select>
               </div>
-              <div className="fg"><label>Message</label><textarea placeholder="Describe your queue management challenge, number of counters, expected daily footfall, and timeline..." value={cfm.msg} onChange={e=>setCfm(p=>({...p,msg:e.target.value}))}/></div>
+              <div className="fg"><label>Message</label><textarea placeholder="Describe your queue management challenge..." value={cfm.msg} onChange={e=>setCfm(p=>({...p,msg:e.target.value}))}/></div>
               <button type="submit" className="btn-t" style={{width:"100%",padding:15}}><span>Request Free Deployment Consultation →</span></button>
             </form>
           </div>
@@ -1055,31 +1342,19 @@ export default function App() {
           </div>
           <div className="fcol">
             <h4>Product</h4>
-            <ul className="flinks">
-              {["User Portal","Staff Dashboard","Admin Panel","AI Engine","Analytics","Mobile App","LED Board API","API Docs"].map(l=>(
-                <li key={l}><a href="#">{l}</a></li>
-              ))}
-            </ul>
+            <ul className="flinks">{["User Portal","Staff Dashboard","Admin Panel","AI Engine","Analytics","Mobile App","LED Board API","API Docs"].map(l=><li key={l}><a href="#">{l}</a></li>)}</ul>
           </div>
           <div className="fcol">
             <h4>Sectors</h4>
-            <ul className="flinks">
-              {["Hospitals & OPD","Banks & NBFCs","Govt Offices","Universities","RTO & Passport","Retail Chains","Electricity Boards","Exam Centres"].map(l=>(
-                <li key={l}><a href="#">{l}</a></li>
-              ))}
-            </ul>
+            <ul className="flinks">{["Hospitals & OPD","Banks & NBFCs","Govt Offices","Universities","RTO & Passport","Retail Chains","Electricity Boards","Exam Centres"].map(l=><li key={l}><a href="#">{l}</a></li>)}</ul>
           </div>
           <div className="fcol">
             <h4>Company</h4>
-            <ul className="flinks">
-              {["About SmartQ AI","Our Team","Careers","Press & Media","Case Studies","Open Source","Privacy Policy","Terms of Service"].map(l=>(
-                <li key={l}><a href="#">{l}</a></li>
-              ))}
-            </ul>
+            <ul className="flinks">{["About SmartQ AI","Our Team","Careers","Press & Media","Case Studies","Open Source","Privacy Policy","Terms of Service"].map(l=><li key={l}><a href="#">{l}</a></li>)}</ul>
           </div>
         </div>
         <div className="fbot">
-          <div className="fcp">© 2026 SmartQ AI Technologies Pvt. Ltd. | CIN: U72900UP2024PTC000088 | Noida, India | All Rights Reserved</div>
+          <div className="fcp">© 2026 SmartQ AI Technologies Pvt. Ltd. · Noida, India · All Rights Reserved</div>
           <div className="fbdg">
             <div className="fbg">ISO 27001</div>
             <div className="fbg">STQC Certified</div>
